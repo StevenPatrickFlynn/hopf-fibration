@@ -3,6 +3,7 @@ message: "Please credit Steven Flynn and cite the revision used. See LICENSE.md 
 type: software
 license: PolyForm-Noncommercial-1.0.0
 title: "The Hopf fibration"
+url: "https://stevenpatrickflynn.github.io/hopf-fibration/"
 authors:
   - family-names: Flynn
     given-names: Steven

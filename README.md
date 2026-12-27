@@ -4,6 +4,8 @@ Every point on a sphere corresponds to a circle in the three-sphere. Pick two di
 
 **The Hopf fibration** is a freely available educational resource and source-available software by Steven Flynn. Choose how many linked circles to draw on the home page, then rotate the same configuration in the 3D explorer. Drag the small sphere to turn it and follow a pin’s matching fibre in the large view. A 26-second introduction shows how a pair of linked circles grows into a family.
 
+**[Open the live explorer](https://stevenpatrickflynn.github.io/hopf-fibration/)** in a browser with WebGL enabled.
+
 <p align="center">
   <img src="assets/explorer.png" width="580" alt="Twenty-four pins on the equator of the base sphere and their linked fibres on the Clifford torus">
 </p>
@@ -28,7 +30,7 @@ When sharing educational material, link to the original source where reasonably 
 
 For academic work, please cite the revision you used. [CITATION.cff](CITATION.cff) supplies the software citation metadata.
 
-> Flynn, Steven. *The Hopf fibration*. Interactive software and educational materials.
+> Flynn, Steven. *The Hopf fibration*. Interactive software and educational materials. <https://stevenpatrickflynn.github.io/hopf-fibration/>
 
 ## Get started
 
