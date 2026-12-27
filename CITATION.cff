@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please credit Steven Flynn and cite the revision used. See LICENSE.md for the separate software and educational permissions, including CC BY-NC 4.0 for the educational content."
+type: software
+license: PolyForm-Noncommercial-1.0.0
+title: "The Hopf fibration"
+authors:
+  - family-names: Flynn
+    given-names: Steven
+abstract: "A freely available educational resource and source-available software for exploring Hopf fibres, linking and the Clifford torus."
+keywords:
+  - Hopf fibration
+  - stereographic projection
+  - geometry
+  - topology
+  - mathematics education

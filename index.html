@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Steven Flynn">
+<!--
+Required Notice: The Hopf fibration — Copyright © 2026 Steven Flynn.
+Software: PolyForm Noncommercial 1.0.0 — https://polyformproject.org/licenses/noncommercial/1.0.0
+Original educational works: CC BY-NC 4.0 — https://creativecommons.org/licenses/by-nc/4.0/
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hopf fibration · Steven Flynn</title>
+<meta name="description" content="Explore the Hopf fibration in 3D. Move points on a sphere, follow their linked circles and sweep out a torus.">
+<link rel="icon" href="assets/link.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/home.css">
+<script defer src="shared/hopf-math.js"></script>
+<script defer src="shared/hopf-latitude-sets.js"></script>
+<script defer src="shared/hopf-view.js"></script>
+<script defer src="assets/portrait.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="assets/link.svg" width="42" height="36" alt="">Steven Flynn</a>
+  <nav aria-label="Main"><a href="#geometry">Mathematics</a><a href="#reuse">Permissions</a></nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="copy">
+      <h1 id="title">The Hopf<br><em>fibration</em></h1>
+      <p>Picture the curved side of a tin can as a stack of circles, one at every height. Each circle is a <em>fibre</em>, and the way they fit together is a <em>fibration</em>. In the Hopf fibration, any two fibres link once, like neighbouring links in a chain.</p>
+      <div class="actions">
+        <a class="primary" href="fibration/hopf-fibration.html#explore">Open explorer <span aria-hidden="true">↗</span></a>
+        <a class="film" href="fibration/hopf-fibration.html#intro"><svg aria-hidden="true" width="13" height="15" viewBox="0 0 13 15"><path fill="currentColor" d="M1 1 12 7.5 1 14Z"/></svg>Watch intro <small>26 s</small></a>
+      </div>
+    </div>
+    <figure>
+      <canvas id="portrait" width="1200" height="860" aria-label="A family of linked circles above the equator, seen in stereographic projection.">Each circle links every other circle once.</canvas>
+      <figcaption><label for="count">Equatorial fibres</label><input type="range" id="count" min="2" max="56" value="30"><output for="count" id="number">30</output></figcaption>
+    </figure>
+  </section>
+  <section id="geometry">
+    <h2>The mathematics</h2>
+    <div class="notes projection-notes">
+      <div>
+        <h3>From points to circles</h3>
+        <p>In a fibration like this, every point belongs to exactly one fibre. Nearby fibres fit together like a stack of copies of the same shape.</p>
+        <p>On the can, a height picks out a circle. In the explorer, pick a filled pin on the small sphere <math><msup><mi>S</mi><mn>2</mn></msup></math>. Which points on the three-sphere <math><msup><mi>S</mi><mn>3</mn></msup></math> does the Hopf map send to that pin?</p>
+        <p>Together they form a circle called the <em>fibre</em> over the pin. The large view shows its projection in the same colour.</p>
+      </div>
+      <div class="projection-example">
+        <h3>Stereographic projection in two dimensions</h3>
+        <p>Draw a straight line through the top of the circle and the blue point. Where it crosses the horizontal line is the point’s <em>image</em>.</p>
+        <figure class="projection">
+          <svg viewBox="0 -12 400 214" role="img" aria-labelledby="projection-title" aria-describedby="projection-desc">
+            <title id="projection-title">Stereographic projection from a circle onto a line</title>
+            <desc id="projection-desc">A ray from the top of the circle passes through a blue point and meets the horizontal line at an orange ring.</desc>
+            <circle cx="102" cy="102" r="86" fill="#e8f3f1" stroke="#086f6b" stroke-width="2.2"/>
+            <path d="M4 102H396 M11 98L4 102L11 106 M389 98L396 102L389 106" fill="none" stroke="#425763" stroke-width="1.6"/>
+            <line id="projection-ray" x1="102" y1="16" x2="274.49" y2="102" stroke="#a44b12" stroke-width="2"/>
+            <circle cx="102" cy="16" r="4.5" fill="#142a34"/>
+            <text x="75" y="13" text-anchor="end" fill="#142a34">Top</text>
+            <path d="M80 9L94 14" stroke="#425763" stroke-width="1.2"/>
+            <circle id="projection-image" cx="274.49" cy="102" r="6.5" fill="#fff" stroke="#a44b12" stroke-width="3"/>
+            <text id="projection-label" x="274.49" y="129" fill="#93400a" text-anchor="middle">Image</text>
+            <g id="projection-point" transform="translate(170.68 50.24)">
+              <circle r="5.5" fill="#165fa2" stroke="white" stroke-width="1.5"/>
+              <text x="10" y="-7" fill="#164f88">Point</text>
+            </g>
+          </svg>
+          <figcaption hidden><label for="projection-angle">Move the point</label><input type="range" id="projection-angle" min="0" max="90" value="37" aria-describedby="projection-hint"></figcaption>
+        </figure>
+        <p id="projection-hint">Move the blue point towards the top. Its image travels farther and farther away. The top itself has no image. The rest of the circle maps onto the whole line.</p>
+      </div>
+      <div>
+        <h3>Why one circle looks straight</h3>
+        <p>The explorer uses stereographic projection to draw the three-sphere in ordinary space. In the default view, the point left out of the picture lies on the fibre over the south pole. The rest of that circle appears as a straight line.</p>
+        <p><a href="fibration/hopf-fibration.html#south-pole" aria-label="Try it with one pin in the explorer">Try it</a> with one pin. Move the <strong>Latitude</strong> slider towards −90°. Watch the circle grow as the pin approaches the south pole. What do you see when it reaches the pole?</p>
+      </div>
+    </div>
+    <div class="notes">
+      <div>
+        <h3>The Hopf map</h3>
+        <p>The three-sphere <math><msup><mi>S</mi><mn>3</mn></msup></math> is the unit sphere in <math><msup><mi>ℂ</mi><mn>2</mn></msup></math>. For a point <math><mo>(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><msub><mi>z</mi><mn>2</mn></msub><mo>)</mo></math> on it, put <math><mi>w</mi><mo>=</mo><msub><mi>z</mi><mn>1</mn></msub><mover accent="true"><msub><mi>z</mi><mn>2</mn></msub><mo>¯</mo></mover></math>. The Hopf map is</p>
+        <div class="formula"><math display="block" aria-label="h of z one and z two equals twice the real part and twice the imaginary part of z one times the conjugate of z two, followed by the difference of their squared moduli">
+          <mi>h</mi><mo>(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><msub><mi>z</mi><mn>2</mn></msub><mo>)</mo><mo>=</mo>
+          <mo>(</mo><mn>2</mn><mi>Re</mi><mo>(</mo><mi>w</mi><mo>)</mo><mo>,</mo><mn>2</mn><mi>Im</mi><mo>(</mo><mi>w</mi><mo>)</mo><mo>,</mo>
+          <msup><mrow><mo>|</mo><msub><mi>z</mi><mn>1</mn></msub><mo>|</mo></mrow><mn>2</mn></msup><mo>−</mo>
+          <msup><mrow><mo>|</mo><msub><mi>z</mi><mn>2</mn></msub><mo>|</mo></mrow><mn>2</mn></msup><mo>)</mo>
+        </math></div>
+        <p>Multiplying both coordinates by <math><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi></mrow></msup></math> leaves the image fixed. As <math><mi>t</mi></math> runs from <math><mn>0</mn></math> to <math><mn>2</mn><mi>π</mi></math>, the point traces its fibre once.</p>
+      </div>
+      <div>
+        <h3>Avoiding gimbal lock in video games</h3>
+        <p>Imagine pointing a game camera straight up. Yaw turns it about the vertical and roll turns it about the line of sight. The two axes now coincide. This is <em>gimbal lock</em>.</p>
+        <p>The <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/QuaternionAndEulerRotationsInUnity.html">Unity game engine</a> represents rotations with unit quaternions, which are points on <math><msup><mi>S</mi><mn>3</mn></msup></math>. Composing rotations directly with quaternions avoids this singularity in the Euler angles.</p>
+        <p>The quaternions for a <a href="https://nilesjohnson.net/hopf-articles/Shoemake_quatut.pdf#page=11" title="Ken Shoemake, Quaternions, p. 11 (PDF)">fixed viewing direction</a> form a Hopf fibre. Moving along it rolls the camera without changing where it points.</p>
+      </div>
+    </div>
+  </section>
+  <section id="reuse" aria-labelledby="reuse-title">
+    <h2 id="reuse-title">Teaching and reuse</h2>
+    <div class="notes">
+      <div>
+        <h3>Bring it to class</h3>
+        <p>You’re welcome to teach with the explorer, adapt a figure for your slides or use it in non-commercial academic research. Ordinary teaching is expressly permitted at universities that charge tuition.</p>
+        <p>Credit <em>The Hopf fibration</em> by Steven Flynn, link to the source and the <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0 licence</a>, and say what you changed. Keep applicable notices with the material.</p>
+      </div>
+      <div>
+        <h3>Adapt the software</h3>
+        <p>The source code uses <a href="LICENSES/PolyForm-Noncommercial-1.0.0.txt">PolyForm Noncommercial 1.0.0</a>. Pass on its terms or official URL and the <a href="NOTICE">required notice</a> with copies. Its broader permission for educational institutions applies to the software only.</p>
+        <p>For commercial uses outside these permissions, ask Steven Flynn first. Read the <a href="LICENSE.md">full permissions</a> or download the <a href="CITATION.cff" download>citation file</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><span>Interactive geometry by Steven Flynn</span><a href="#title">Back to top ↑</a></footer>
+</body>
+</html>

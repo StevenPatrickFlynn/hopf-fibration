@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Steven Flynn">
+<!--
+Required Notice: The Hopf fibration — Copyright © 2026 Steven Flynn.
+Software: PolyForm Noncommercial 1.0.0 — https://polyformproject.org/licenses/noncommercial/1.0.0
+Original educational works: CC BY-NC 4.0 — https://creativecommons.org/licenses/by-nc/4.0/
+-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Interactive explorer · Hopf fibration</title>
+<link rel="icon" type="image/svg+xml" href="../assets/link.svg">
+<link rel="stylesheet" href="../vendor/ibm-plex.css">
+<link rel="stylesheet" href="../shared/explorer.css">
+</head>
+<body>
+<dialog id="intro" aria-label="Hopf fibration introduction">
+  <div id="introCover">
+    <span class="kicker">Geometry in motion</span>
+    <h1 id="introTitle">Hopf <em>fibration</em></h1>
+    <p id="introSubtitle">Each point on a sphere picks out a circle. Any two of these circles link once.</p>
+    <div class="intro-actions">
+      <button id="introStart" autofocus type="button"><span class="play-icon" aria-hidden="true"></span>Start <small>0:26</small></button>
+      <button class="skip" id="introExplore" type="button">Go to simulation</button>
+    </div>
+  </div>
+  <div id="introControls" hidden>
+    <div class="intro-top"><span>Hopf fibration</span><button type="button" class="skip" id="introSkip">Skip intro</button></div>
+    <p id="introCaption" aria-live="polite" aria-atomic="true"></p>
+    <div class="intro-player">
+      <button id="introPause" type="button" aria-label="Pause" title="Pause"><span class="play-icon" aria-hidden="true"></span></button>
+      <input type="range" id="introScrub" min="0" max="26" value="0" step=".1" aria-label="Time in introduction">
+      <span id="introTime">0:00 / 0:26</span>
+    </div>
+  </div>
+</dialog>
+<main class="wrap">
+<header><h1><a href="../index.html" class="home" aria-label="Hopf fibration home"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="m12 2-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>Hopf <em>fibration</em></a></h1><div class="header-tools"><button id="introReplay" type="button" hidden>Play intro</button><label class="theme">Appearance <select id="theme" aria-label="Appearance"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
+<div class="app">
+<section id="stage" class="stage" aria-label="Stereographic view of Hopf fibres in three-dimensional space">
+<canvas id="view" aria-label="Hopf fibres: drag or use the arrow keys to rotate, scroll or pinch to zoom"></canvas>
+<div class="stage-top"><p class="view-title">Stereographic view · \(\mathbb R^3\)</p><div class="view-actions"><label class="axes-toggle"><input id="axesEnabled" type="checkbox">Axes</label><button id="clearerAngle" type="button">Clearer angle</button><button id="resetView" type="button">Reset view</button></div></div>
+<div class="labels" id="mainLabels"></div>
+<div id="firstHint"><strong>Choose a fibre set.</strong><span>Check a box to see its fibres.</span></div>
+<div class="stage-bottom"><div class="selected-key" id="selectedFibreKey" hidden><strong><span class="swatch" id="swatch"></span><span id="fibreKeyTitle">Selected fibre</span></strong><small id="fibreReadout"></small><button type="button" id="clearPin" hidden disabled title="Remove the selected pin and its fibre">Clear</button></div></div>
+<div class="base-stage" id="baseStage"><canvas id="base" aria-label="Base sphere. Drag or use the arrow keys to rotate the view. Drag a labelled pole to tilt its set."></canvas><p class="base-label"><span class="base-name">Base sphere </span>\(S^2\)</p><div class="labels" id="baseLabels"></div><div class="labels latitude-pole-labels" id="latitudePoleLabels"></div>
+<span id="pinRing" class="match-ring" aria-hidden="true" hidden></span>
+<span id="matchRing" class="match-ring" aria-hidden="true" hidden></span><span id="matchRear" class="match-rear" hidden>Far side of sphere</span></div>
+<p class="stage-instruction" id="stageHint">Drag either view to rotate it.<br>Drag a labelled pole to tilt its set.</p>
+<div id="nogl" class="nogl" hidden>This view needs WebGL.<br>Open the complete folder in a browser with WebGL enabled.</div>
+</section>
+<div id="controlDock" tabindex="0" aria-label="Simulation controls">
+<section class="box latitude-set-box" aria-labelledby="setsTitle">
+<div class="set-head"><h2 id="setsTitle">Fibre sets</h2><button class="latitude-play" type="button" id="playAll" hidden>Play all</button></div>
+<div class="set-switches" role="group" aria-label="Visible fibre sets">
+<div class="set-slot" id="slot1"><label><input type="checkbox" id="set1" aria-label="Show Set 1"></label><button type="button" id="editSet1" aria-controls="latitudeSetEditor" title="Edit Set 1">Set 1</button></div>
+<div class="set-slot" id="slot2"><label><input type="checkbox" id="set2" aria-label="Show Set 2"></label><button type="button" id="editSet2" aria-controls="latitudeSetEditor" title="Edit Set 2">Set 2</button></div>
+<div class="set-slot" id="slot3"><label><input type="checkbox" id="set3" aria-label="Show Set 3"></label><button type="button" id="editSet3" aria-controls="latitudeSetEditor" title="Edit Set 3">Set 3</button></div>
+<div class="set-slot" id="slot4"><label><input type="checkbox" id="set4" aria-label="Show Set 4"></label><button type="button" id="editSet4" aria-controls="latitudeSetEditor" title="Edit Set 4">Set 4</button></div>
+</div>
+<p id="noSets" class="help" hidden>Choose a set to see its settings.</p>
+<div id="latitudeSetEditor" class="latitude-set-editor" hidden>
+<div id="latitudeSetBody" class="latitude-set-body">
+<div class="set-head section-head"><h3><span id="latitudeSetKey" class="latitude-set-key" aria-hidden="true"></span><span id="editorHeading">Set 1</span></h3>
+<button id="resetSet" type="button" title="Restore this set’s starting settings">Reset set</button></div>
+<div class="slider"><label for="latitudeSetLatitude">Latitude <output id="latitudeSetLatitudeValue">0°</output></label><input id="latitudeSetLatitude" type="range" min="-90" max="90" value="0" step="0.1"></div>
+<div class="slider"><label for="latitudeSetCount">Number of pins <output id="latitudeSetCountValue">8</output></label><input id="latitudeSetCount" title="Choose one pin to explore a single fibre." type="range" min="0" max="56" value="8" step="1"></div>
+<div id="latitudeSetPhaseControl">
+<div class="slider"><label for="latitudeSetPhase">Pin rotation <output id="latitudeSetPhaseValue">22.5°</output></label><input id="latitudeSetPhase" title="Slide to move pins within the arc. Play to rotate both together." type="range" min="0" max="360" value="22.5" step="0.5"></div>
+<div class="phase-buttons" role="group" aria-label="Pin rotation direction">
+<button id="latitudeSetPhaseReverse" class="latitude-play" type="button" aria-label="Play backwards" aria-pressed="false">Play</button>
+<button id="latitudeSetPhasePlay" class="latitude-play" type="button" aria-label="Play forwards" aria-pressed="false">Play</button>
+</div>
+</div>
+<div class="pole-section">
+<div class="latitude-set-pole">
+<div><h3 id="latitudeSetPoleSummary">Drag P1 to tilt the set</h3><p class="help" id="latitudeSetPoleStatus" aria-live="polite"></p></div>
+<button id="latitudeSetUseSelected" type="button">Use pin as pole</button>
+</div>
+<div class="slider"><label for="latitudeSetPoleLatitude">Pole latitude <output id="latitudeSetPoleLatitudeValue">0°</output></label><input id="latitudeSetPoleLatitude" type="range" min="-90" max="90" value="0" step="0.1"></div>
+<div class="slider"><label for="latitudeSetPoleLongitude">Pole longitude <output id="latitudeSetPoleLongitudeValue">0°</output></label><input id="latitudeSetPoleLongitude" type="range" min="-180" max="180" value="0" step="0.1"></div>
+</div>
+<div class="latitude-set-arc" id="latitudeSetArcControls">
+<div class="set-head">
+<label class="toggle" id="latitudeSetShowArcControl"><input id="latitudeSetShowArc" type="checkbox" title="Include the arc and its surface">Show arc</label>
+<button id="latitudeSetArcFull" type="button">Full circle</button>
+</div>
+<div id="latitudeSetArcAngles">
+<div class="arc-labels">
+<label for="latitudeSetArcStart">Arc start <output id="latitudeSetArcStartValue" for="latitudeSetArcStart">0°</output></label>
+<label for="latitudeSetArcEnd">Arc end <output id="latitudeSetArcEndValue" for="latitudeSetArcEnd">360°</output></label>
+</div>
+<div class="arc-track" id="latitudeSetArcTrack" role="group" aria-label="Base arc endpoints">
+<div class="arc-scale" id="latitudeSetArcScale">
+<input id="latitudeSetArcStart" type="range" aria-label="Arc start" min="0" max="360" value="0" step="1" aria-describedby="latitudeSetArcStatus">
+<span class="arc-handle" id="latitudeSetArcStartHandle" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M8 3l5 5-5 5" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<input id="latitudeSetArcEnd" type="range" aria-label="Arc end" min="0" max="360" value="360" step="1" aria-describedby="latitudeSetArcStatus">
+<span class="arc-handle end" id="latitudeSetArcEndHandle" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M8 3l5 5-5 5" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</div>
+</div>
+</div>
+<p class="help" id="latitudeSetArcStatus" aria-live="polite"></p>
+</div>
+</div>
+</div>
+</section>
+<section class="quantum-bar" id="quantumBar" aria-label="Reeb frequency controls" hidden>
+<div class="quantum-transport">
+<div class="slider" id="quantumFrequencyControl"><label for="quantumN">Frequency \(N\) <output id="quantumNValue">16</output></label><input id="quantumN" type="range" min="0" max="512" value="16" step="1"></div>
+<div class="row quantum-actions" id="quantumRefinementControls"><button id="quantumPlay" type="button" aria-pressed="false">Refine</button><button id="quantumReset" type="button" aria-label="Reset to uniform" title="Reset to the uniform state">Reset</button></div>
+<label class="toggle"><input id="quantumLimit" type="checkbox">Limit only</label>
+</div>
+</section>
+<aside class="panel" aria-label="Fibre controls" hidden>
+<section class="box" aria-label="Reeb quantum-limit controls" hidden><h2>Reeb orbit · quantum limit</h2>
+<label class="toggle"><input id="quantumEnabled" type="checkbox" aria-controls="quantumControls quantumBar">Show probability mass</label>
+<div id="quantumControls" class="quantum-controls">
+<p class="help" id="quantumIntro">The mass follows the selected fibre. Increase \(N\) to see it concentrate.</p>
+<div id="quantumFiniteInfo" class="quantum-controls">
+<div class="quantum-stats"><div>Eigenvalue<strong id="quantumEigenvalue">32</strong></div><div>90% tube radius<strong id="quantumRadius">0.364 rad</strong></div></div>
+<div class="quantum-legend"><p class="help">Downstairs density · relative to uniform area</p><div class="quantum-scale"><span>0</span><span class="quantum-gradient" id="quantumGradient"></span><output id="quantumPeak">17</output></div><p class="quantum-notice">The colour scale follows the peak.</p></div>
+</div>
+<p class="status" id="quantumStatus" aria-live="polite"></p>
+<p class="help" id="quantumSampleHelp">Dots carry equal probability on \(S^3\). Refinement changes the eigenfunction; it is not time evolution.</p>
+</div></section>
+<section class="box" aria-label="Sub-Riemannian geodesic controls" hidden><h2>Sub-Riemannian geodesic</h2>
+<label class="toggle"><input id="geodesicEnabled" type="checkbox" aria-controls="geodesicControls">Show geodesic</label>
+<div id="geodesicControls" class="geodesic-controls" hidden>
+<p class="help geodesic-key"><span class="swatch geodesic-swatch"></span>Amber curve · matching moving points</p>
+<div class="row geodesic-actions"><button id="geodesicPlay" type="button" aria-pressed="false">Play</button><button id="geodesicReset" type="button">Restart</button></div>
+<div class="slider"><label for="geodesicTime">Time <output id="geodesicTimeValue">0.00 / 8.00</output></label><input id="geodesicTime" type="range" min="0" max="8" value="0" step="0.01"></div>
+<button id="geodesicStart" type="button">Start at selected fibre</button>
+<p class="help">Choose a point downstairs, then set the start. Exploring other fibres leaves this path in place.</p>
+<div class="slider"><label for="geodesicPhase">Start along fibre <output id="geodesicPhaseValue">0°</output></label><input id="geodesicPhase" type="range" min="0" max="360" value="0" step="1"></div>
+<div class="slider"><label for="geodesicDirection">Initial direction <output id="geodesicDirectionValue">35°</output></label><input id="geodesicDirection" type="range" min="0" max="360" value="35" step="1"></div>
+<div class="slider"><label for="geodesicMomentum">Vertical momentum <output id="geodesicMomentumValue">0.70</output></label><input id="geodesicMomentum" type="range" min="-4" max="4" value="0.7" step="0.01"></div>
+<p class="help">Zero gives a great circle downstairs. Changing the sign reverses its bending.</p>
+<div class="slider"><label for="geodesicLength">Path length <output id="geodesicLengthValue">8.0</output></label><input id="geodesicLength" type="range" min="1" max="32" value="8" step="0.25"></div>
+<label class="toggle"><input id="geodesicTorus" type="checkbox">Supporting Hopf torus</label>
+<p class="status" id="geodesicStatus" aria-live="polite"></p>
+<p class="help">Unit speed on the round three-sphere. Long paths continue beyond where they minimize distance.</p>
+</div></section>
+<div hidden id="individualPins">
+<section class="fibre-controls" id="fibreControls" aria-labelledby="fibreHeading">
+<div class="fibre-row">
+  <span class="help" id="fibreHeading">Individual pins</span>
+  <div class="pin-clear">
+    <button type="button" id="firstPin" aria-controls="pinEditor">Place a pin</button>
+    <button type="button" id="clearPins" disabled hidden title="Remove all manual pins">Clear all pins</button>
+  </div>
+</div>
+<div id="pinEditor" hidden>
+<p class="help" id="baseHelp">Use the sliders to move the pin.</p>
+<div class="pin-switch" id="pinSwitch" hidden>
+  <button id="previousPin" type="button" aria-label="Previous pin" title="Previous pin" disabled>←</button>
+  <span id="pinStatus" aria-live="polite">No pins yet</span>
+  <button id="nextPin" type="button" aria-label="Next pin" title="Next pin" disabled>→</button>
+</div>
+<div class="pin-coordinates"><div class="slider"><label for="latitude">Latitude <output id="latitudeValue" for="latitude"></output></label><input id="latitude" type="range" min="-90" max="90" value="25" step="0.1"></div><div class="slider"><label for="longitude">Longitude <output id="longitudeValue" for="longitude"></output></label><input id="longitude" type="range" min="-180" max="180" value="-150" step="0.1"></div></div>
+<details class="control-details" id="selectedPointDetails"><summary>Pin presets</summary><div class="details-body"><div class="presets"><button id="north" type="button">North pole</button><button id="equator" type="button">Equator</button><button id="south" type="button">South pole</button></div></div></details>
+</div>
+<div id="motionControls" hidden>
+<div class="fibre-row fibre-motion">
+  <label class="trail-mode" for="trailMode">Trail <select id="trailMode" aria-controls="tracerControls" aria-describedby="trailHelp"><option value="off">Off</option><option value="fade">Fade</option><option value="keep">Keep</option></select></label>
+  <label class="toggle"><input id="sweepEnabled" type="checkbox" aria-describedby="sweepHelp">Sweep along path</label>
+</div>
+<p class="help" id="trailHelp">Fade briefly; Keep holds the most recent circles.</p>
+<div id="tracerControls" hidden>
+  <div class="slider"><label for="tracerCount">Circles to keep <output id="tracerCountValue" for="tracerCount">8</output></label><input id="tracerCount" type="range" min="2" max="20" value="8" step="1"></div>
+  <p class="help">The oldest circle is replaced when this limit is reached.</p>
+  <button id="clearTracers" type="button" disabled>Clear tracers</button>
+</div>
+  <p class="help" id="sweepHelp">Move the selected point to leave a surface. Switch off to hide it.</p>
+  <button id="clearSweep" type="button" disabled>Clear sweep</button>
+  <p class="status" id="sweepStatus" aria-live="polite" hidden></p>
+</div>
+</section>
+</div>
+</aside>
+<details id="reference" class="box">
+<summary>Hopf map and projection</summary>
+<div class="caption"><p>A point of \(S^2\) selects one Hopf fibre in \(S^3\), shown here by stereographic projection. Matching colours connect the two views.</p><div class="formula-row"><div class="formula">\(h(z_1,z_2)=\begin{pmatrix}2\operatorname{Re}(z_1\overline{z_2})\\2\operatorname{Im}(z_1\overline{z_2})\\|z_1|^2-|z_2|^2\end{pmatrix}\)</div><div class="formula">\((X,Y,Z)=\dfrac{(x_1,x_2,x_3)}{1-x_4}\)</div><div class="formula">\(z_1=x_1+ix_2,\quad z_2=x_3+ix_4\)</div></div><p>The north-pole fibre is the unit circle. The south-pole fibre is the vertical line—a circle through infinity. Between the poles, fibres over a latitude lie on a torus.</p></div>
+<p class="reuse"><a href="../index.html#reuse">Teaching, reuse and attribution</a> · Steven Flynn</p>
+</details>
+</div>
+</div>
+<details class="caption quantum-details" id="quantumExplanation" hidden><summary>Eigenfunction, probability measure and limit</summary><div>
+<p>On the unit round three-sphere, use the positive horizontal sub-Laplacian \(L=-\Delta_{S^3}+T^2\), with \(\Delta_{S^3}\leq0\), \(T_q=iq\), and normalized volume \(d\mu=d\mathrm{vol}_{S^3}/(2\pi^2)\). Choose \(a\in S^3\) on the selected fibre.</p>
+<div class="formula">\(u_{N,a}(z)=\sqrt{N+1}\,(z_1\overline{a_1}+z_2\overline{a_2})^N,\qquad Lu_{N,a}=2N u_{N,a},\qquad \|u_{N,a}\|_{L^2(d\mu)}=1.\)</div>
+<p>The downstairs probability density relative to \(d\nu=dA/(4\pi)\) is</p>
+<div class="formula">\(\rho_N(b)=(N+1)\left(\dfrac{1+b\cdot h(a)}2\right)^N.\)</div>
+<p>As \(N\to\infty\), \(|u_{N,a}|^2d\mu\) converges to uniform probability on \(\{e^{it}a:0\leq t<2\pi\}\), and its pushforward converges to a point mass at \(h(a)\). The transverse width is of order \(N^{-1/2}\). The displayed 90% radius is the round distance to the fibre on \(S^3\).</p>
+<p>The upstairs dots are deterministic equal-mass samples drawn intrinsically before stereographic projection. Samples outside radius 6 are omitted without renormalizing; those between 4.8 and 6 fade. Dot crowding in the chart is not a Euclidean volume-density scale. The downstairs colour map is evaluated from the exact formula.</p>
+<p>This first view shows position-space probability. The eigenfunction also has phase winding \(N\) times around each fibre; the oscillation view is planned separately. The amber curve, when enabled, is an independent classical geodesic.</p>
+<p><a href="https://arxiv.org/html/math/0209127" target="_blank" rel="noopener">Bauer, §§2.1–2.4</a> gives the horizontal operator and lowest-band spectrum. The normalization and concentration here follow directly from the monomial formula.</p>
+</div></details>
+</main>
+<script id="hopf-math" src="../shared/hopf-math.js"></script>
+<script id="hopf-intro" src="../shared/hopf-intro.js"></script>
+<script id="hopf-latitude-sets" src="../shared/hopf-latitude-sets.js"></script>
+<script id="hopf-quantum" src="../shared/hopf-reeb-core.js"></script>
+
+<script id="hopf-sweep" src="../shared/hopf-sweep.js"></script>
+<script id="hopf-geodesic" src="../shared/hopf-geodesic.js"></script>
+<script id="hopf-view" src="../shared/hopf-view.js"></script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script src="../vendor/mathjax-3.2.2/tex-svg.js" defer></script>
+<script src="../vendor/three-r128/three.min.js"></script>
+<script src="../vendor/three-r128/OrbitControls.js"></script>
+<script src="../shared/viewer.js"></script>
+</body>
+</html>
